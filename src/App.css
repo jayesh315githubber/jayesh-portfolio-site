@@ -1,0 +1,511 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+
+@theme {
+  --font-sans: var(--font-geist-sans);
+}
+
+@import "./components/lightswind.css";
+
+/* Mobile Menu Backdrop Animation */
+@keyframes menu-backdrop-open {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(8px);
+  }
+}
+
+.animate-menu-open {
+  animation: menu-backdrop-open 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Mobile Menu Content Slide-in */
+@keyframes menu-content-slide {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-menu-content {
+  animation: menu-content-slide 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+/* Staggered Menu Items Animation */
+@keyframes menu-item-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-stagger-fade-in > li {
+  animation: menu-item-fade-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-stagger-fade-in > li:nth-child(1) { animation-delay: 0.15s; }
+.animate-stagger-fade-in > li:nth-child(2) { animation-delay: 0.2s; }
+.animate-stagger-fade-in > li:nth-child(3) { animation-delay: 0.25s; }
+.animate-stagger-fade-in > li:nth-child(4) { animation-delay: 0.3s; }
+.animate-stagger-fade-in > li:nth-child(5) { animation-delay: 0.35s; }
+.animate-stagger-fade-in > li:nth-child(6) { animation-delay: 0.4s; }
+.animate-stagger-fade-in > li:nth-child(7) { animation-delay: 0.45s; }
+.animate-stagger-fade-in > li:nth-child(8) { animation-delay: 0.5s; }
+.animate-stagger-fade-in > li:nth-child(9) { animation-delay: 0.55s; }
+
+@keyframes scale-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scale-fade-in {
+  animation: scale-fade-in 0.2s ease-out;
+}
+
+@keyframes slide-fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-fade-down {
+  animation: slide-fade-down 0.2s ease-out;
+}
+
+@keyframes slide-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-fade-up {
+  animation: slide-fade-up 0.2s ease-out;
+}
+
+@keyframes scale-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scale-fade-in {
+  animation: scale-fade-in 0.2s ease-out;
+}
+
+@keyframes stagger-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-stagger-fade-in {
+  animation: stagger-fade-in 0.5s ease-out 0.3s both;
+}
+
+@keyframes scale-fade-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+.animate-scale-fade-out {
+  animation: scale-fade-out 0.3s ease-out;
+}
+
+@keyframes scale-fade-delayed {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scale-fade-delayed {
+  animation: scale-fade-delayed 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+/* Mobile Menu Item Hover Effect */
+@keyframes menu-item-hover {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+.mobile-menu-item {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.mobile-menu-item:hover {
+  transform: scale(1.05);
+  color: rgb(219 39 119) !important; /* pink-600 */
+}
+
+.mobile-menu-item:active {
+  transform: scale(0.98);
+}
+
+/* Dark mode hover */
+.dark .mobile-menu-item:hover {
+  color: rgb(251 113 133) !important; /* pink-400 */
+}
+
+/* Action buttons animation in mobile menu */
+.mobile-menu-actions {
+  animation: menu-item-fade-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
+}
+
+@keyframes menu-close {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+.animate-menu-close {
+  animation: menu-close 0.3s ease-out;
+}
+
+@keyframes slide-fade-out-up {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+.animate-slide-fade-out-up {
+  animation: slide-fade-out-up 0.2s ease-out;
+}
+
+@keyframes slide-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-fade-up {
+  animation: slide-fade-up 0.2s ease-out;
+}
+
+@keyframes slide-fade-out-down {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+.animate-slide-fade-out-down {
+  animation: slide-fade-out-down 0.2s ease-out;
+}
+
+@keyframes slide-fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-fade-down {
+  animation: slide-fade-down 0.2s ease-out;
+}
+
+@keyframes scale-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scale-fade-in {
+  animation: scale-fade-in 0.2s ease-out;
+}
+
+@keyframes fade-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fade-slide-up 0.3s ease-out 0.15s both;
+}
+
+@keyframes fade-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-scale-in {
+  animation: fade-scale-in 0.4s ease-out;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modal-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out 0.2s forwards;
+}
+
+@keyframes dock-slide-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 100px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-dock-slide-up {
+  animation: dock-slide-up 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+@font-face {
+  font-family: "Geist Sans";
+  src: url("../node_modules/@vercel/fonts/geist-sans/GeistSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Geist Sans";
+  src: url("../node_modules/@vercel/fonts/geist-sans/GeistSans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Geist Sans";
+  src: url("../node_modules/@vercel/fonts/geist-sans/GeistSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+}
+
+
+* {
+  font-family: "Geist Sans", sans-serif !important;
+}
+
+html {
+  /* scroll-behavior handled by GSAP ScrollToPlugin — CSS smooth conflicts with GSAP animations */
+  scroll-behavior: auto !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TechSkillsPresentation — Keyframe animations
+   Extracted from inline <style> for better performance
+   (inline <style> re-injects into DOM on every render)
+   ═══════════════════════════════════════════════════════════════ */
+.tech-skills-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes iconEnter {
+  0% { opacity: 0; transform: scale(0) rotate(-180deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes titleEnter {
+  0% { opacity: 0; transform: translateY(15px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lineEnter {
+  0% { width: 0; opacity: 0; }
+  100% { width: 80px; opacity: 1; }
+}
+
+@keyframes skillsEnter {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes counterEnter {
+  0% { opacity: 0; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes badgeEnter {
+  0% { opacity: 0; transform: scale(0.7) translateY(15px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-icon-enter {
+  animation: iconEnter 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+}
+
+.animate-title-enter {
+  animation: titleEnter 0.5s ease-out 0.35s both;
+}
+
+.animate-line-enter {
+  animation: lineEnter 0.6s ease-out 0.5s both;
+}
+
+.animate-skills-enter {
+  animation: skillsEnter 0.5s ease-out 0.4s both;
+}
+
+.animate-counter-enter {
+  animation: counterEnter 0.4s ease-out 0.9s both;
+}
+
+.animate-badge-enter {
+  animation: badgeEnter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TechSkillsMacbookScreen — Infinite scroll ticker
+   Extracted from inline <style> for better performance
+   ═══════════════════════════════════════════════════════════════ */
+@keyframes scrollTechSkills {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-16.666%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [style*="scrollTechSkills"] {
+    animation: none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Timeline dot pulse — CSS-only, replaces framer-motion infinite JS loop
+   Each dot gets staggered via animation-delay in the component
+   ═══════════════════════════════════════════════════════════════ */
+@keyframes timelineDotPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.animate-timeline-dot-pulse {
+  animation: timelineDotPulse 3s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-timeline-dot-pulse {
+    animation: none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Project Pages (EverBetter, NousTalk, Portfolio) — Shared keyframes
+   Extracted from inline <style> tags for better performance
+   ═══════════════════════════════════════════════════════════════ */
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}

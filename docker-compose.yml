@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  portfolio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Pass build arguments from environment or .env file
+        # These are needed at build time for Vite
+        VITE_OPENAI_API_KEY: ${VITE_OPENAI_API_KEY:-}
+        VITE_EMAILJS_PUBLIC_KEY: ${VITE_EMAILJS_PUBLIC_KEY:-}
+        VITE_EMAILJS_SERVICE_ID: ${VITE_EMAILJS_SERVICE_ID:-}
+        VITE_EMAILJS_TEMPLATE_ID: ${VITE_EMAILJS_TEMPLATE_ID:-}
+        VITE_BASE_URL: ${VITE_BASE_URL:-}
+    image: portfolio-website:latest
+    container_name: portfolio-website
+    ports:
+      - "${PORT:-8080}:8080"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - UV_THREADPOOL_SIZE=24
+    # Health check configuration
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    # Resource limits for production
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 128M
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    # Use .env file if it exists (uncomment to enable)
+    # env_file:
+    #   - .env
+    # Networks (optional - for multi-container setups)
+    # networks:
+    #   - portfolio-network
+
+# Optional: Define networks for multi-container setups
+# networks:
+#   portfolio-network:
+#     driver: bridge
+
+
+
